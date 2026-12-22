@@ -1,0 +1,6 @@
+# Isolated worker only. After installing, run: python -m playwright install chromium
+scrapling==0.4.15
+httpx==0.28.1
+fastapi==0.143.1
+uvicorn==0.54.0
+playwright==1.55.0

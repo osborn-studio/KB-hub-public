@@ -1,0 +1,6 @@
+# Full engine dependencies remain required by sirchmunk's public package imports.
+-r core.txt
+-r web.txt
+cryptography>=50,<51
+rdflib>=7.6,<8
+defusedxml>=0.7.1,<1

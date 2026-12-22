@@ -1,0 +1,13 @@
+/* Knowhub reading style; native DS Bot controls and Markdown remain intact. */
+html[data-knowhub] .bt-bubble { background:transparent; border-radius:0; padding:12px 6px; font-size:16px; line-height:1.9; color:var(--bt-ink); }
+html[data-knowhub] .bt-bubble p + p { margin-top:16px; }
+html[data-knowhub] .bt-bubble :is(h1,h2,h3,h4) { color:var(--bt-ink); margin:24px 0 12px; line-height:1.5; }
+html[data-knowhub] .bt-bubble :is(ul,ol) { margin:16px 0 22px; padding-left:25px; }
+html[data-knowhub] .bt-bubble li { margin:8px 0; }
+html[data-knowhub] .bt-bubble strong { color:var(--bt-ink); background:color-mix(in srgb,var(--bt-accent) 12%,transparent); padding:1px 3px; border-radius:4px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+html[data-knowhub] .bt-bubble pre { background:var(--bt-bubble); color:var(--bt-ink); border:1px solid var(--bt-line-2); border-radius:12px; padding:18px; }
+html[data-knowhub] .bt-bubble :not(pre)>code { background:var(--bt-bubble); color:var(--bt-ink); border:1px solid var(--bt-line-2); padding:2px 5px; border-radius:5px; }
+html[data-knowhub] .bt-ububble,html[data-knowhub] .bt-uhost [class*="_bubble"] { background:var(--bt-user); color:var(--bt-user-ink); border-radius:20px 20px 5px 20px; padding:14px 20px; font-size:16px; line-height:1.8; }
+html[data-knowhub] .bt-bubble blockquote { border-left:3px solid var(--bt-accent); background:color-mix(in srgb,var(--bt-accent) 7%,var(--bt-main)); padding:10px 16px; }
+@media(max-width:640px) { html[data-knowhub] .bt-bubble,html[data-knowhub] .bt-ububble {font-size:15px;} }
+/* Native theme tokens also supply dark mode; never pin a second palette here. */

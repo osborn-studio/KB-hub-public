@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/Fei-Craft/DS-Bot",
+  "tag": "v0.4.12",
+  "commit": "f45bf59c9820616ed0d774d96eb2dc28f51a9288",
+  "harness": "0.2.2-rc.5",
+  "license": "Apache-2.0"
+}

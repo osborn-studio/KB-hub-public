@@ -1,0 +1,100 @@
+/* Each issue keeps its content height inside the independently scrolling index. */
+.kh-brief-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 280px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  min-width: 0;
+}
+.kh-brief-index {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: calc(100dvh - 48px);
+  overflow-wrap: anywhere;
+}
+.kh-brief-index > * { flex-shrink: 0; }
+.kh-brief-index h2 { font-size: 18px; }
+.kh-brief-index > p:last-child { margin-top: 16px; }
+.kh-brief-index .kh-intel-categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.kh-brief-index .kh-intel-categories button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  white-space: nowrap;
+}
+.kh-brief-history {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  gap: 8px;
+  min-height: 0;
+  margin-top: 20px;
+  max-height: 55dvh;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.kh-brief-history button {
+  /* height:auto alone still permits flexbox to shrink a card below its text. */
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  gap: 6px;
+  line-height: 1.5;
+}
+.kh-brief-history button.active {
+  border-color: var(--color-primary);
+  background: var(--color-soft);
+}
+.kh-brief-history button > * { min-width: 0; }
+.kh-brief-history strong { font-variant-numeric: tabular-nums; }
+.kh-brief-history span { font-size: 12px; color: var(--color-muted); }
+.kh-brief-history small { font-weight: 400; line-height: 1.6; }
+.kh-brief-paper { min-width: 0; overflow-wrap: anywhere; }
+.kh-brief-paper img { max-width: 100%; height: auto; }
+.kh-brief-paper pre { max-width: 100%; overflow: auto; }
+.kh-brief-paper .kh-intel-actions > :is(button, a) {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.kh-brief-metrics{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.kh-brief-metrics>span{padding:12px 16px;background:var(--color-background);border:1px solid var(--color-border);border-radius:8px}.kh-brief-metrics strong{font-size:22px;font-weight:600}.kh-brief-item{padding:22px 0;border-bottom:1px solid var(--color-border)}.kh-brief-item h3{margin:10px 0;font-size:18px;line-height:1.65}.kh-brief-item p{line-height:1.9}.kh-brief-title{border:0!important;background:none!important;padding:0!important;text-align:left;white-space:normal;height:auto!important;display:inline!important;font-size:inherit!important;font-weight:600!important;color:var(--color-text)!important}.kh-brief-toc{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0;border-block:1px solid var(--color-border);margin-top:24px}.kh-brief-toc a{padding:5px 10px;background:var(--color-background);border-radius:6px}.kh-brief-lead{font-size:17px;line-height:1.9}.kh-brief-paper>section{scroll-margin-top:24px}.kh-brief-paper h2{margin-top:28px}.kh-article-research{padding-top:20px;border-top:1px solid var(--color-border);margin-top:24px}.kh-article-research h3{margin-top:25px}.kh-editorial{display:grid;gap:20px}.kh-editorial-table{overflow:auto}.kh-editorial table{width:100%;border-collapse:collapse;font-size:13px}.kh-editorial th,.kh-editorial td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--color-border);vertical-align:top}.kh-editorial td small{display:block;color:var(--color-muted);margin-top:5px;max-width:260px}.kh-editorial-jobs>div{display:flex;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--color-border)}.kh-editorial-jobs time{color:var(--color-muted);margin-left:auto}.kh-editorial-jobs p{width:100%;margin:0;color:var(--color-danger)}@media(max-width:1100px){.kh-brief-layout{grid-template-columns:minmax(0,1fr)}.kh-brief-index{position:static;max-height:none}.kh-brief-history{max-height:20rem}}
+@media(max-width:900px){.kh-editorial .kh-intel-actions{flex-wrap:wrap}.kh-editorial th,.kh-editorial td{min-width:110px}.kh-brief-metrics{gap:8px}.kh-brief-metrics>span{padding:8px 10px}}
+
+.kh-article-research{scroll-margin-top:24px}.kh-article-research>.kh-intel-notice{margin:16px 0}.kh-article-research>.kh-intel-notice p{margin:8px 0}
+.kh-reading-history article{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid var(--color-border)}.kh-reading-history article>div{min-width:0}.kh-reading-history p{font-size:13px;color:var(--color-muted);margin-top:6px}.kh-reading-history .kh-button{white-space:nowrap;flex-shrink:0}.kh-editorial-table table{min-width:760px}.kh-editorial-table button{white-space:nowrap}.kh-editorial-table td:first-child{min-width:170px}.kh-editorial-table td:nth-child(2){min-width:230px}.kh-editorial-table td:last-child{min-width:88px}
+@media(max-width:640px){.kh-reading-history article{align-items:flex-start;flex-direction:column;gap:10px}}
+
+/* Use the available content width in embedded and split-screen workspaces. */
+@container kh-briefs (max-width: 800px) {
+  .kh-brief-layout { grid-template-columns: minmax(0, 1fr); }
+  .kh-brief-index { position: static; max-height: none; }
+  .kh-brief-history { max-height: 20rem; }
+}
+@media (max-height: 600px) {
+  .kh-brief-index { position: static; max-height: none; }
+  .kh-brief-history { max-height: 55dvh; }
+}
+@media (max-width: 650px) {
+  .kh-brief-layout { gap: 16px; }
+  .kh-brief-index { padding: 18px; margin-top: 0; }
+  .kh-brief-paper { padding: 18px; }
+  .kh-brief-metrics > span { max-width: 100%; }
+}

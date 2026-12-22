@@ -1,0 +1,30 @@
+/* 与 KnowHub 的白底、天蓝导航和原文阅读界面保持一致。 */
+:root{font:15px/1.6 "Microsoft YaHei",sans-serif;color:#15324b;background:#fff}
+*{box-sizing:border-box}body,p,h1{margin:0}header,.row,.line,.title,nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #d6e7f4;padding:13px 4vw}a{color:#006da7;text-decoration:none}a:hover{text-decoration:underline}
+.logo{font:700 26px Georgia;color:#104564}main{max-width:1140px;margin:auto;padding:42px 24px}.end{margin-left:auto}
+.title{justify-content:space-between;margin-bottom:26px}p,label,time,code,footer{color:#557086;font-size:14px}
+h1{font-size:30px;letter-spacing:.6px;margin-bottom:4px}
+button{font:inherit;font-weight:500;color:#096da4;cursor:pointer;background:white;border:1px solid #c9dfed;padding:7px 15px;border-radius:9px}
+button:hover,button[aria-pressed=true]{background:#e2f4ff;border-color:#96ccef;color:#00598f}button:disabled{opacity:.65}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));border-radius:15px;background:#eff9ff;border:1px solid #d6eaf7;padding:20px 10px;gap:12px}
+.metrics div{padding:0 16px}.metrics strong{font-size:25px;display:block;font-variant-numeric:tabular-nums;color:#084e7f}
+nav{margin:26px 0 18px;border-bottom:1px solid #dce9f2;gap:6px}nav button,nav button[aria-pressed=true]{border:0;background:none;border-radius:0;padding:12px 16px;color:#597185}nav button[aria-pressed=true]{border-bottom:3px solid #008adb;color:#006aa6;font-weight:700}
+article{border:1px solid #deebf4;border-radius:14px;margin-bottom:16px;box-shadow:0 4px 16px #19466807;padding:4px 20px}
+.row{padding:14px 0;border-bottom:1px solid #e8f1f8;font-size:14px;overflow-wrap:anywhere}.row b{color:#097768}.warn,[role=alert]{color:#a94d08!important}
+.line{padding:12px 0 12px 20px;border-left:2px solid #b9def6;margin-left:6px;font-size:14px}
+.line i{background:#058bd2;border-radius:50%;width:10px;height:10px;margin-left:-26px;box-shadow:0 0 0 4px white}
+footer{padding:14px 0;gap:10px}footer button{padding:3px 12px}.empty{text-align:center;padding:70px 0}.empty p{margin:10px}
+@media(max-width:640px){header{gap:8px;font-size:13px}.logo{font-size:21px}main{padding:24px 14px}nav button{padding:8px 5px;font-size:14px}.metrics{grid-template-columns:1fr 1fr}.metrics strong{font-size:21px}article{padding:2px 12px}.row,.line{gap:10px}.line{overflow-wrap:anywhere}.line i{flex:none}}
+
+
+form{padding:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:16px;align-items:end}
+form label{display:grid;gap:8px;min-width:0}
+form input,form select{border-radius:10px;padding:10px;border:1px solid #afd6eb;color:inherit;background:white;font:inherit;min-width:0}
+form button{background:#0578b8;color:white}
+footer{flex-wrap:wrap}
+form button:hover{background:#085b93;color:white}form button:disabled{opacity:.62}
+section>p{margin-top:14px}.row span{min-width:0}
+
+.line blockquote{flex:1 0 100%;min-width:0;margin:0;box-sizing:border-box;max-height:17em;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.85;color:#223f56;background:#f5faff;border-radius:8px;padding:13px 16px}
+.row button{padding:4px 12px}

@@ -1,0 +1,18 @@
+{
+  "id": "ds-bot",
+  "name": "DS Bot",
+  "version": "0.4.12",
+  "harness_version": "0.2.2-rc.5",
+  "protocol_version": 1,
+  "source": "https://github.com/Fei-Craft/DS-Bot",
+  "commit": "f45bf59c9820616ed0d774d96eb2dc28f51a9288",
+  "license": "Apache-2.0",
+  "provision": "provision.py",
+  "capabilities": [
+    "knowledge.read",
+    "knowledge.draft",
+    "tasks.confirmed",
+    "models.platform",
+    "bot.team"
+  ]
+}

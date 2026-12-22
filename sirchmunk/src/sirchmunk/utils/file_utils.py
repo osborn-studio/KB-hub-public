@@ -1,0 +1,111 @@
+# Copyright (c) ModelScope Contributors. All rights reserved.
+import hashlib
+import os
+from pathlib import Path
+from typing import Union
+
+from loguru import logger
+
+from sirchmunk.utils.document_extractor import (
+    DocumentExtractor,
+    ExtractionOutput,
+)
+
+
+async def fast_extract(file_path: Union[str, Path], *, ocr=None) -> ExtractionOutput:
+    """Extract text content from a file using kreuzberg.
+
+    This is a backward-compatible wrapper around
+    :meth:`DocumentExtractor.extract` with the ``BASIC`` profile
+    (plain text, no extras).  All callers that only need ``.content``
+    continue to work unchanged.
+
+    Args:
+        file_path: Path to the file to extract.
+
+    Returns:
+        :class:`ExtractionOutput` with ``.content`` populated.
+    """
+    path = Path(file_path)
+    from sirchmunk.utils.file_formats import FORMATS
+    if path.suffix.lower() in FORMATS:
+        import asyncio
+        from sirchmunk.utils.source_extractor import extract_sections
+        sections, warnings = await asyncio.to_thread(extract_sections, path, ocr=ocr)
+        return ExtractionOutput(content='\n\n'.join(s['text'] for s in sections),
+                                mime_type=FORMATS[path.suffix.lower()],
+                                metadata={'sections': sections, 'warnings': warnings})
+    plain_text_suffixes = {
+        ".txt", ".log", ".md", ".markdown", ".csv", ".json", ".jsonl",
+        ".ndjson", ".yaml", ".yml",
+    }
+    try:
+        output = await DocumentExtractor.extract(file_path)
+        if output.content.strip() or path.suffix.lower() not in plain_text_suffixes:
+            return output
+    except Exception as exc:
+        if path.suffix.lower() not in plain_text_suffixes:
+            raise
+        logger.debug("structured extraction failed for plain text {}: {}", path, exc)
+        output = None
+
+    try:
+        content = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        if output is not None:
+            return output
+        raise
+    return ExtractionOutput(content=content, mime_type="text/plain")
+
+
+def get_fast_hash(file_path: Union[str, Path], sample_size: int = 8192):
+    """
+    Computes a partial hash (fingerprint) by combining:
+    File Size + Head Chunk + Tail Chunk.
+    This is extremely efficient for large-scale file hash calculation.
+    """
+    file_path = Path(file_path)
+    try:
+        # Get metadata first (O(1) operation)
+        file_size = file_path.stat().st_size
+
+        # If the file is smaller than the combined sample size, read it entirely
+        if file_size <= sample_size * 2:
+            with open(file_path, "rb") as f:
+                return f"{hashlib.md5(f.read()).hexdigest()}_{file_size}"
+
+        # Large file sampling: Read head and tail to avoid full disk I/O
+        hash_content = hashlib.md5()
+        with open(file_path, "rb") as f:
+            hash_content.update(f.read(sample_size))
+            f.seek(-sample_size, os.SEEK_END)
+            hash_content.update(f.read(sample_size))
+
+        # Mix the file size into the hash string to minimize collisions
+        return f"{hash_content.hexdigest()}_{file_size}"
+    except (FileNotFoundError, PermissionError):
+        # Handle cases where files are deleted during scan or access is denied
+        logger.warning("File not found or inaccessible: {}", file_path)
+        return None
+
+
+class StorageStructure:
+    """
+    Standardized directory and file naming conventions for caching and storage.
+    """
+
+    CACHE_DIR = ".cache"
+
+    METADATA_DIR = "metadata"
+
+    GREP_DIR = "rga"
+
+    KNOWLEDGE_DIR = "knowledge"
+
+    COGNITION_DIR = "cognition"
+
+    # `.idx` -> Index file for fast lookup of cluster content
+    CLUSTER_INDEX_FILE = "cluster.idx"
+
+    # `.mpk` -> MessagePack serialized cluster content
+    CLUSTER_CONTENT_FILE = "cluster.mpk"

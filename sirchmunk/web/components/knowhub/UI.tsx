@@ -1,0 +1,28 @@
+'use client';
+import { createContext, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { AlertCircle, Check, Copy, Inbox, LoaderCircle, X } from 'lucide-react';
+import ReactMarkdown, {type Options as MarkdownOptions} from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { labels } from '@/lib/knowhub';
+export function Loading({text='正在加载…'}:{text?:string}) { return <div className="kh-state" role="status"><LoaderCircle className="kh-spin" size={22}/><span>{text}</span></div>; }
+export function Empty({title='这里还没有内容',children}:{title?:string;children?:ReactNode}) { return <div className="kh-state"><Inbox size={34}/><strong>{title}</strong>{children && <div>{children}</div>}</div>; }
+export function ErrorBox({error,retry}:{error:string;retry?:()=>void}) { return <div className="kh-error" role="alert"><AlertCircle size={18}/><span>{error}</span>{retry && <button onClick={retry}>重试</button>}</div>; }
+export function Badge({value}:{value?:string}) { return <span className={`kh-badge ${value && ['failed','error'].includes(value)?'bad':value && ['success','ready','done','completed','indexed','active'].includes(value)?'good':''}`}>{labels[value || ''] || value || '未知'}</span>; }
+function CodeBlock({children}:{children?:ReactNode}) {
+  const ref=useRef<HTMLPreElement>(null);
+  const [state,setState]=useState<'idle'|'copied'|'failed'>('idle');
+  useEffect(()=>{if(state==='idle')return;const timer=setTimeout(()=>setState('idle'),2200);return()=>clearTimeout(timer);},[state]);
+  const language=isValidElement<{className?:string}>(children)?children.props.className?.replace(/^language-/,''):'';
+  return <figure className="kh-code-block"><figcaption><span>{language || '代码'}</span><button type="button" aria-label="复制代码" onClick={async()=>{try{await navigator.clipboard.writeText(ref.current?.textContent || '');setState('copied');}catch{setState('failed');}}}>{state==='copied'?<Check size={15}/>:<Copy size={15}/>}<span role="status">{state==='copied'?'已复制':state==='failed'?'复制失败':'复制'}</span></button></figcaption><pre ref={ref}>{children}</pre></figure>;
+}
+export function Markdown({children,rehypePlugins,components}: Pick<MarkdownOptions,'children'|'rehypePlugins'|'components'>) { return <div className="kh-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehypePlugins} components={{pre:({children})=><CodeBlock>{children}</CodeBlock>,...components}}>{children || ''}</ReactMarkdown></div>; }
+export function Title({title,description,actions}:{title:string;description?:string;actions?:ReactNode}) { return <div className="kh-title"><div><h1>{title}</h1>{description && <p>{description}</p>}</div><div className="kh-actions">{actions}</div></div>; }
+const ModalCloseContext=createContext<()=>void>(()=>{});
+export function CloseButton({children='取消',disabled=false}:{children?:ReactNode;disabled?:boolean}){const close=useContext(ModalCloseContext);return <button type="button" disabled={disabled} onClick={close}>{children}</button>;}
+export function Modal({title,children,onClose,dirty=false,drawer=false}:{title:string;children:ReactNode;onClose:()=>void;dirty?:boolean;drawer?:boolean}) {
+  const ref=useRef<HTMLDialogElement>(null); const [discard,setDiscard]=useState(false); const close=()=>dirty?setDiscard(true):onClose();
+  useEffect(()=>{const trigger=document.activeElement as HTMLElement; ref.current?.showModal(); return ()=>{trigger?.focus?.();};},[]);
+  return <dialog ref={ref} className={drawer?'kh-dialog kh-drawer':'kh-dialog'} onCancel={e=>{e.preventDefault();close();}} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}}}><header><h2>{discard?'放弃未保存的修改？':title}</h2><button className="kh-icon" aria-label="关闭" onClick={close}><X size={20}/></button></header>{discard?<div className="kh-dialog-body"><p>尚未保存的内容将丢失。</p><div className="kh-actions"><button onClick={()=>setDiscard(false)}>继续编辑</button><button className="danger" onClick={onClose}>放弃修改</button></div></div>:<ModalCloseContext.Provider value={close}><div className="kh-dialog-body">{children}</div></ModalCloseContext.Provider>}</dialog>;
+}
+export function Confirm({title,children,onClose,onConfirm,confirmLabel="确认删除",tone="danger"}:{title:string;children:ReactNode;onClose:()=>void;onConfirm:()=>Promise<void>;confirmLabel?:string;tone?:"danger"|"primary"}) { const [busy,setBusy]=useState(false);const [error,setError]=useState('');return <Modal title={title} onClose={onClose}><p>{children}</p>{error&&<ErrorBox error={error}/>}<div className="kh-form-actions"><button disabled={busy} onClick={onClose}>取消</button><button className={tone} disabled={busy} onClick={async()=>{setBusy(true);try{await onConfirm();onClose();}catch(e){setError(e instanceof Error?e.message:'操作失败');}finally{setBusy(false);}}}>{busy?'正在处理…':confirmLabel}</button></div></Modal>; }
+export function useDirty(dirty:boolean) { useEffect(()=>{if(!dirty)return;const guard=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};const click=(event:MouseEvent)=>{const a=(event.target as HTMLElement).closest('a');if(a&&a.getAttribute('href')&&!a.getAttribute('href')!.startsWith('#')&&!window.confirm('存在未保存的内容，确定离开？')){event.preventDefault();event.stopPropagation();}};const navigate=(event:Event)=>{if(!window.confirm('存在未保存的内容，确定切换范围？'))event.preventDefault();};window.addEventListener('kh-before-navigate',navigate);window.addEventListener('beforeunload',guard);document.addEventListener('click',click,true);return()=>{window.removeEventListener('kh-before-navigate',navigate);window.removeEventListener('beforeunload',guard);document.removeEventListener('click',click,true);};},[dirty]); }

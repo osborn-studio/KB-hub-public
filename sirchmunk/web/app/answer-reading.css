@@ -1,0 +1,142 @@
+/* Quiet reading layout; emphasis follows the response's semantic Markdown. */
+.kh-app-v2.kh-apple-workspace .kh-chat-main:has(.kh-chat-messages) { background:#fff !important; }
+.kh-app-v2.kh-apple-workspace .kh-chat-messages {
+  width:100%;
+  max-width:none;
+  flex:1 1 0;
+  min-height:0;
+  margin:0;
+  padding:16px 0 12px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.kh-app-v2.kh-apple-workspace .kh-message { max-width:100%; margin:0 0 32px; border:0; box-shadow:none; border-radius:0; }
+.kh-app-v2.kh-apple-workspace .kh-message.assistant { margin-right:0; padding:8px 0 16px; background:transparent; }
+.kh-app-v2.kh-apple-workspace .kh-message.user { width:fit-content; max-width:88%; margin:0 0 32px auto; padding:17px 22px; background:#f3eee4; color:#272824; border-radius:22px 22px 5px 22px; }
+.kh-app-v2.kh-apple-workspace .kh-message-user,.kh-app-v2.kh-apple-workspace .kh-message.user .kh-message-header { display:none; }
+.kh-app-v2.kh-apple-workspace .kh-message.assistant .kh-message-header { margin-bottom:17px; color:#7f827f; font-size:12px; }
+.kh-app-v2.kh-apple-workspace .kh-message.assistant .kh-bot-avatar { width:25px; height:25px; background:#f3eee4; color:#6b7870; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown { font-size:16px; line-height:1.9; color:#4c4e4b; overflow-wrap:anywhere; }
+.kh-app-v2.kh-apple-workspace .kh-message.user .kh-markdown { color:#242623; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown p { margin:0 0 17px; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown > :last-child { margin-bottom:0; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown :is(h1,h2,h3,h4) { color:#222722; font-size:19px; line-height:1.5; margin:26px 0 12px; font-weight:650; }
+.kh-app-v2.kh-apple-workspace .kh-message.assistant .kh-markdown strong { color:#246f60; font-weight:650; background:#e9f3ec; box-decoration-break:clone; -webkit-box-decoration-break:clone; padding:1px 3px; border-radius:4px; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown li { margin:8px 0; padding-left:5px; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown li::marker { color:#91948e; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown :is(ul,ol) { padding-left:25px; margin:16px 0 24px; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown blockquote { margin:22px 0; padding:12px 18px; border-left:3px solid #87ad9c; background:#f4f7f3; color:#5b655e; border-radius:0 8px 8px 0; }
+.kh-markdown .kh-code-block { margin:24px 0; border:1px solid #e7e0d4; border-radius:14px; background:#f3eee4; overflow:hidden; box-shadow:inset 0 1px 8px #67563b08; }
+.kh-code-block figcaption { display:flex; align-items:center; justify-content:space-between; padding:8px 16px; border-bottom:1px solid #e8e1d7; font-family:Consolas,monospace; font-size:11px; color:#89877e; text-transform:uppercase; letter-spacing:1px; }
+.kh-code-block figcaption button { min-height:28px; padding:3px 7px; border:0; background:transparent; color:#77796f; font-family:inherit; font-size:12px; text-transform:none; letter-spacing:0; }
+.kh-code-block figcaption button:hover { background:#e8e1d6; }
+.kh-markdown .kh-code-block pre { margin:0; border:0; border-radius:0; padding:20px; background:transparent; color:#4e514c; overflow:auto; font-size:13px; line-height:1.9; white-space:pre; }
+.kh-markdown .kh-code-block pre code { padding:0; border:0; border-radius:0; background:transparent; color:inherit; font-family:Consolas,'SFMono-Regular',monospace; white-space:inherit; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-markdown :not(pre) > code { padding:1px 6px; border:1px solid #e1dbce; border-radius:5px; background:#f3eee4; color:#3b3e37; font-size:.88em; }
+.kh-app-v2.kh-apple-workspace .kh-citations { display:flex; flex-wrap:wrap; gap:6px; margin-top:18px; }
+.kh-app-v2.kh-apple-workspace .kh-citations button { min-height:27px; padding:3px 9px; font-size:11px; line-height:1.5; color:#4e6e63; background:#f4f7f5; border:1px solid #e4e9e5; border-radius:7px; max-width:100%; overflow-wrap:anywhere; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-actions { gap:12px; margin-top:14px; color:#90958f; }
+.kh-app-v2.kh-apple-workspace .kh-message .kh-link-button { color:#858a85; font-size:12px; }
+@media(max-width:640px) { .kh-app-v2.kh-apple-workspace .kh-chat-messages {padding:18px 4px;} .kh-app-v2.kh-apple-workspace .kh-message .kh-markdown {font-size:15px;line-height:1.85;} .kh-app-v2.kh-apple-workspace .kh-message.user {max-width:94%;padding:14px 17px;} .kh-markdown .kh-code-block pre {padding:14px;} }
+
+.kh-app-v2.kh-apple-workspace .kh-chat-workspace {
+  --kh-history-column:clamp(192px, var(--kh-history-width, var(--context-width)), min(420px, 34%));
+  position:relative;
+  height:calc(100dvh - var(--header-height));
+  min-height:0;
+  grid-template-rows:minmax(0, 1fr);
+}
+.kh-app-v2.kh-apple-workspace .kh-chat-main {
+  min-width:0;
+  overflow:hidden;
+}
+.kh-app-v2.kh-apple-workspace .kh-chat-main > :is(.kh-toolbar, .kh-composer-dock) {
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+.kh-app-v2.kh-apple-workspace .kh-chat-main > .kh-composer-dock {
+  max-height:min(72%, 460px);
+  margin-top:8px;
+  overflow:auto;
+}
+.kh-app-v2.kh-apple-workspace .kh-chat-main .kh-composer textarea {
+  display:block;
+  min-height:54px;
+  max-height:min(28dvh, 240px);
+  resize:vertical;
+}
+.kh-history-resize {
+  position:absolute;
+  z-index:4;
+  inset-block:0;
+  inset-inline-start:calc(var(--kh-history-column) - 5px);
+  width:10px;
+  cursor:col-resize;
+  touch-action:none;
+  outline-offset:-2px;
+}
+.kh-history-resize::after {
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:4px;
+  width:2px;
+  background:transparent;
+}
+.kh-history-resize:is(:hover, :active, :focus-visible)::after {
+  background:var(--sky-blue, #0879b0);
+}
+.kh-citation-file {
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  max-width:100%;
+  padding:4px 7px;
+  border:1px solid var(--sky-line, var(--color-border));
+  border-radius:8px;
+  color:var(--sky-ink, var(--color-text));
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.kh-app-v2.kh-apple-workspace .kh-chat-workspace .kh-answer-reference {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:24px;
+  padding:0 5px;
+  border:1px solid transparent;
+  border-radius:5px;
+  background:var(--sky-soft, #e4f3fc);
+  color:var(--sky-blue, #0879b0);
+  font-size:.82em;
+  line-height:1.4;
+  vertical-align:baseline;
+}
+.kh-app-v2.kh-apple-workspace .kh-chat-workspace .kh-answer-reference:is(:hover, :focus-visible) {
+  border-color:currentColor;
+}
+.kh-markdown .kh-answer-reference + .kh-answer-reference { margin-inline-start:3px; }
+
+@media(min-width:801px) {
+  .kh-app-v2.kh-apple-workspace .kh-chat-workspace:not(.kh-history-collapsed) {
+    grid-template-columns:var(--kh-history-column) minmax(0, 1fr);
+  }
+}
+@media(min-width:1281px) {
+  .kh-app-v2.kh-apple-workspace .kh-chat-workspace.kh-has-citation:not(.kh-history-collapsed) {
+    grid-template-columns:var(--kh-history-column) minmax(0, 1fr) 320px;
+  }
+}
+@media(max-width:800px) {
+  .kh-app-v2.kh-apple-workspace .kh-chat-workspace {
+    grid-template-rows:auto minmax(0, 1fr);
+  }
+  .kh-app-v2.kh-apple-workspace.kh-sky-workspace .kh-chat-workspace > .kh-context {
+    max-height:min(230px, 33dvh);
+    overflow:auto;
+  }
+  .kh-history-resize { display:none; }
+}

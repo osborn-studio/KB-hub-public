@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnowHub 文件助手试用台</title><style>
+body{font:15px system-ui;margin:32px auto;max-width:1100px;padding:0 20px;color:#20252b;background:#fafafa}h1{font-size:24px}label{display:block;margin:14px 0 6px}select,input,textarea,button{font:inherit;padding:9px;box-sizing:border-box}select,input,textarea{width:100%;border:1px solid #b9bdc3;background:white}button{cursor:pointer;margin:8px 10px 8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f1f3;padding:16px;max-height:480px;overflow:auto}a{color:#24588d}.columns{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:750px){.columns{grid-template-columns:1fr}}small{color:#505963}
+</style><h1>KnowHub 文件助手试用台</h1>
+<p>试用读取、问答与授权更新工具。DSH bot 使用同一套工具；此页是工具工作台，尚未嵌入完整 DSH 智能体。</p>
+<p><a href="/">返回知识库</a> · <span id="state" role="status">正在加载…</span></p>
+<div class="columns"><section><h2>资料与问答</h2>
+<label for="lib">知识库范围</label><select id="lib"></select>
+<label for="file">文件（指定文件问答可选）</label><select id="file"><option value="">不指定文件</option></select>
+<button id="read">读取所选文件</button>
+<label for="question">问题</label><textarea id="question" rows="3"></textarea><button id="ask">提问</button>
+<pre id="answer"></pre><div id="citations"></div>
+<small>问答范围始终限定所选知识库；指定文件时只引用该文件。继续提问复用当前会话，改变范围新建会话。</small>
+</section><section><h2>修改草稿与授权</h2>
+<label for="summary">修改目的</label><input id="summary">
+<label for="replacement">完整新文本（仅文本格式）</label><textarea id="replacement" rows="7"></textarea>
+<label for="binary">或上传完整新文件（须保持原文件格式）</label><input id="binary" type="file">
+<button id="propose">生成修改预览</button>
+<pre id="review">尚无修改提议</pre>
+<a id="download" hidden>下载拟发布原件并核对</a><br>
+<button id="approve" disabled>批准该版本更新</button><button id="reject" disabled>拒绝</button>
+<small>批准后生成新版本，原件历史保留。解析成功后新版本才用于检索；Wiki 在后台更新。</small>
+</section></div>
+<script nonce="__CSRF__">
+const $=id=>document.getElementById(id),csrf='__CSRF__';let current=null,proposal=null,conversation=null,scope='';
+async function api(path,body){const r=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json','X-KH-Review':csrf},body:body===undefined?undefined:JSON.stringify(body)});let v=await r.json();if(!r.ok)throw Error(v.error?.message||'请求失败');return v.data;}
+async function run(action){try{$('state').textContent='处理中…';await action();$('state').textContent='已完成';}catch(e){$('state').textContent=e.message;}}
+async function files(){current=null;conversation=null;$('file').replaceChildren(new Option('不指定文件',''));for(const f of await api('/api/kh/libraries/'+encodeURIComponent($('lib').value)+'/sources'))$('file').add(new Option(f.name,f.id));}
+async function read(){if(!$('file').value)throw Error('请先选择文件');current=await api('/api/kh/bot/sources/'+encodeURIComponent($('file').value)+'/read?limit=64000');$('answer').textContent=current.blocks.map(x=>x.text).join('\n\n');}
+async function showProposal(id){proposal=await api('/api/kh/bot/proposals/'+encodeURIComponent(id));$('review').textContent=proposal.filename+'\n'+proposal.summary+'\n状态：'+proposal.status+'\n'+proposal.diff;$('approve').disabled=$('reject').disabled=proposal.status!=='pending';$('download').hidden=proposal.status!=='pending';$('download').href='/api/kh/bot/proposals/'+encodeURIComponent(id)+'/file';}
+$('lib').onchange=()=>run(files);$('file').onchange=()=>{current=null;conversation=null;};$('read').onclick=()=>run(read);
+$('ask').onclick=()=>run(async()=>{if(!$('question').value.trim())throw Error('请输入问题');const next=JSON.stringify([$ ('lib').value,$('file').value]);if(!conversation||next!==scope){conversation=await api('/api/kh/conversations',{library_ids:[$('lib').value],source_ids:$('file').value?[$('file').value]:[]});scope=next;}
+const r=await fetch('/api/kh/conversations/'+conversation.id+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:$('question').value})});if(!r.ok)throw Error('问答请求失败');await r.text();const history=await api('/api/kh/conversations/'+conversation.id),last=history.messages.at(-1);$('answer').textContent=last.content||last.error?.message||last.status;$('citations').replaceChildren();for(const c of last.citations||[]){const a=document.createElement('a');a.href='/api/kh/sources/'+encodeURIComponent(c.source_id)+'/original?version='+encodeURIComponent(c.version_id||c.locator?.version_id||'');a.textContent='原文引用 '+(c.title||c.source_id);a.target='_blank';a.rel='noopener';$('citations').append(a,document.createElement('br'));}});
+$('propose').onclick=()=>run(async()=>{if(!current)await read();let value={base_version:current.version_id,summary:$('summary').value};const f=$('binary').files[0];if(f){if(f.name.split('.').pop().toLowerCase()!==current.name.split('.').pop().toLowerCase())throw Error('请保持原文件格式');const bytes=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));value.content_base64=btoa(s);}else value.text_content=$('replacement').value;const p=await api('/api/kh/bot/sources/'+current.source_id+'/proposals',value);await showProposal(p.proposal_id);});
+for(const [id,approve] of [['approve',true],['reject',false]])$(id).onclick=()=>run(async()=>{await api('/api/kh/bot/proposals/'+proposal.id+'/decision',{approve});await showProposal(proposal.id);current=null;});
+run(async()=>{for(const l of await api('/api/kh/libraries'))$('lib').add(new Option(l.name,l.id));if($('lib').value)await files();const p=new URLSearchParams(location.search).get('proposal');if(p)await showProposal(p);});
+</script></html>

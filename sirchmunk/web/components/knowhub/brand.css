@@ -1,0 +1,12 @@
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+.kh-wordmark { display:inline-flex; align-items:baseline; font-family:'Times New Roman',Times,serif; font-size:30px; font-weight:600; line-height:1.1; letter-spacing:-1.1px; color:#17171a; white-space:nowrap; }
+.kh-wordmark-large { font-size:46px; letter-spacing:-1.5px; }
+.kh-logo-letter { display:inline-block; position:relative; perspective:200px; }
+.kh-logo-letter > span { display:inline-block; }
+.kh-logo-letter > i { position:absolute; inset:0; text-align:center; font:inherit; color:#138ac6; opacity:0; }
+.kh-wordmark[data-flipping] .kh-logo-letter > span { animation:kh-letter-flip 1.25s ease both; animation-delay:calc(var(--letter-index)*75ms); }
+.kh-wordmark[data-flipping] .kh-logo-letter > i { animation:kh-bit-flip 1.25s ease both; animation-delay:calc(var(--letter-index)*75ms); }
+@keyframes kh-letter-flip { 0%,100% {transform:rotateX(0);opacity:1;} 22%,76% {transform:rotateX(90deg);opacity:0;} }
+@keyframes kh-bit-flip { 0%,100% {transform:rotateX(-90deg);opacity:0;} 25%,70% {transform:rotateX(0);opacity:1;} 25% {color:#138ac6;text-shadow:0 0 9px #138ac650;} 48% {color:#00b8e8;text-shadow:0 0 9px #00b8e850;} 70% {color:#78c9f0;text-shadow:0 0 9px #78c9f050;} }
+.kh-rail-collapsed .kh-brand-lockup .kh-logo-letter:not(:first-child) {display:none;}
+@media(prefers-reduced-motion:reduce) { .kh-wordmark[data-flipping] .kh-logo-letter > span {animation:none;} .kh-wordmark[data-flipping] .kh-logo-letter > i {animation:none;display:none;} }

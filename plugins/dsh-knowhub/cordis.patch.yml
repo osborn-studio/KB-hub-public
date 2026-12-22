@@ -1,0 +1,10 @@
+- insert:
+    - id: knowhub
+      name: dsh-knowhub
+      config:
+        enabled: true
+        label: KnowHub
+        order: 36
+        appUrl: http://127.0.0.1:18640
+        probeUrl: http://127.0.0.1:18640
+        timeoutMs: 4000
